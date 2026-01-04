@@ -1,0 +1,36 @@
+# Manual Steps to Build APK
+
+## Option 1: Create jlink symlink (Recommended)
+
+Run this command in your terminal (requires sudo password):
+```bash
+sudo ln -sf /usr/bin/jlink /usr/lib/jvm/java-17-openjdk-amd64/bin/jlink
+```
+
+Then build:
+```bash
+cd /home/siddharth/Downloads/Android-nRF-Connect-version_4.29.1/android-app
+JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew assembleDebug
+```
+
+## Option 2: Install Full JDK 17
+
+```bash
+sudo apt-get update
+sudo apt-get install openjdk-17-jdk
+```
+
+Then build:
+```bash
+cd /home/siddharth/Downloads/Android-nRF-Connect-version_4.29.1/android-app
+JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew assembleDebug
+```
+
+## Option 3: Use the build script
+
+```bash
+cd /home/siddharth/Downloads/Android-nRF-Connect-version_4.29.1/android-app
+./build-with-jlink.sh
+```
+
+The APK will be at: app/build/outputs/apk/debug/app-debug.apk
